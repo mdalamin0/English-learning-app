@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+* {
+  font-family: "Poppins", sans-serif;
+}
+
+.font-bangla {
+  font-family: "Hind Siliguri", sans-serif;
+}
+.max-width{
+  max-width: 90%;
+  margin: auto;
+}
+.active{
+  background-color: #422AD5;
+  color: white;
+}
