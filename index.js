@@ -29,12 +29,12 @@ const manageSpinner = (status) => {
 
 function pronounceWord(word) {
   window.speechSynthesis.cancel(); // আগের speech stop করবে
-  
+
   const utterance = new SpeechSynthesisUtterance(word);
   utterance.lang = "en-US";
   utterance.rate = 0.8;   // speed
   utterance.pitch = 1;  // tone
-  
+
   window.speechSynthesis.speak(utterance);
 }
 
@@ -147,35 +147,83 @@ const displayLesson = (lessons) => {
 
 loadLesson()
 
+// document.getElementById('search-btn').addEventListener('click', () => {
+//   const textInput = document.getElementById("input-text");
+//   const searchValue = textInput.value.trim().toLowerCase();
+//   const errorMsg = document.getElementById('word-container');
+//   // console.log(errorMsg)
+//   errorMsg.innerHTML = "";
+//   manageSpinner(true)
+//   fetch("https://openapi.programming-hero.com/api/words/all")
+//     .then(res => res.json())
+//     .then(data => {
+//       console.log(data.data)
+//       const allWords = data.data;
+//       const filterWords = allWords.filter(word => {
+//         return word.word.toLowerCase().includes(searchValue.toLowerCase())
+
+//       });
+//       textInput.value = "";
+
+//       if (filterWords.length === 0) {
+//         errorMsg.innerHTML = `
+// <div class="col-span-full text-center space-y-5 py-6 md:py-10">
+//       <p class="font-bangla text-gray-500 text-xl">কোন শব্দ পাওয়া যায়নি</p>
+//       <h2 class="font-bangla font-bold text-2xl md:text-4xl">সঠিক শব্দ Search করুন!</h2>
+//     </div>
+// `
+//       } else {
+//         displayLessonWord(filterWords)
+//       }
+//       // displayLessonWord(data.data)
+//     })
+//   // console.log(textInput.value)
+// })
+
 document.getElementById('search-btn').addEventListener('click', () => {
+
   const textInput = document.getElementById("input-text");
   const searchValue = textInput.value.trim().toLowerCase();
   const errorMsg = document.getElementById('word-container');
-  // console.log(errorMsg)
-  errorMsg.innerHTML = "";
+
+
+  if (searchValue === "") {
+    errorMsg.innerHTML = `
+      <div class="col-span-full text-center space-y-5 py-6 md:py-10">
+        <p class="font-bangla text-red-500 text-2xl">⚠ কোন অক্ষরের শব্দ শিখতে চান সেই অক্ষর দিয়ে সার্চ করুন !</p>
+      </div>
+    `;
+    return; 
+  }
+
+
+  manageSpinner(true);
 
   fetch("https://openapi.programming-hero.com/api/words/all")
     .then(res => res.json())
     .then(data => {
-      console.log(data.data)
-      const allWords = data.data;
-      const filterWords = allWords.filter(word => {
-        return word.word.toLowerCase().includes(searchValue.toLowerCase())
 
+      const allWords = data.data;
+
+      const filterWords = allWords.filter(word => {
+        return word.word.toLowerCase().includes(searchValue);
       });
+
       textInput.value = "";
 
       if (filterWords.length === 0) {
         errorMsg.innerHTML = `
-<div class="col-span-full text-center space-y-5 py-6 md:py-10">
-      <p class="font-bangla text-gray-500 text-xl">কোন শব্দ পাওয়া যায়নি</p>
-      <h2 class="font-bangla font-bold text-2xl md:text-4xl">সঠিক শব্দ Search করুন!</h2>
-    </div>
-`
+          <div class="col-span-full text-center space-y-5 py-6 md:py-10">
+            <p class="font-bangla text-gray-500 text-xl">কোন শব্দ পাওয়া যায়নি</p>
+            <h2 class="font-bangla font-bold text-2xl md:text-4xl">
+              সঠিক শব্দ Search করুন!
+            </h2>
+          </div>
+        `;
       } else {
-        displayLessonWord(filterWords)
+        displayLessonWord(filterWords);
       }
-      // displayLessonWord(data.data)
-    })
-  // console.log(textInput.value)
-})
+
+    });
+});
+
