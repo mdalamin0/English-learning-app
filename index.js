@@ -193,7 +193,7 @@ document.getElementById('search-btn').addEventListener('click', () => {
         <p class="font-bangla text-red-500 text-2xl">⚠ কোন অক্ষরের শব্দ শিখতে চান সেই অক্ষর দিয়ে সার্চ করুন !</p>
       </div>
     `;
-    return; 
+    return;
   }
 
 
@@ -223,7 +223,7 @@ document.getElementById('search-btn').addEventListener('click', () => {
       } else {
         displayLessonWord(filterWords);
       }
-
+      manageSpinner(false)
     });
 });
 
